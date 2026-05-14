@@ -4,12 +4,6 @@ const { URL } = require("url");
 
 const PORT = process.env.PORT || 8080;
 const UPSTREAM = process.env.UPSTREAM || "https://gatishil.com";
-const PROXY_SECRET = process.env.PROXY_SECRET || "gatishil";
-
-if (!PROXY_SECRET) {
-  console.error("PROXY_SECRET env var is required");
-  process.exit(1);
-}
 
 const upstream = new URL(UPSTREAM);
 const HOP = new Set([
@@ -32,16 +26,10 @@ http
       return res.end("ok");
     }
 
-    if (req.headers["x-proxy-secret"] !== PROXY_SECRET) {
-      res.writeHead(403);
-      return res.end("forbidden");
-    }
-
     const headers = {};
     for (const [k, v] of Object.entries(req.headers)) {
       const lk = k.toLowerCase();
       if (HOP.has(lk)) continue;
-      if (lk === "x-proxy-secret") continue;
       if (
         lk.startsWith("x-forwarded-") ||
         lk.startsWith("x-render-") ||
