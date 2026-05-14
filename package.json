@@ -1,0 +1,12 @@
+{
+  "name": "gatishil-proxy",
+  "version": "1.0.0",
+  "description": "Tiny HTTP proxy to bypass Cloudflare ASN block on Gatishil API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
